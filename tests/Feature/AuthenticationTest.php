@@ -66,4 +66,24 @@ class AuthenticationTest extends TestCase
             ->assertSee('Taylor Otwell')
             ->assertSee($user->email);
     }
+
+    public function test_pages_render_replaceable_secondary_menus(): void
+    {
+        $this->get('/')
+            ->assertOk()
+            ->assertSee('Welcome menu')
+            ->assertSee('Option 1')
+            ->assertSee('Option 2')
+            ->assertSee('Option 3');
+
+        $user = User::factory()->create();
+
+        $this->actingAs($user)
+            ->get('/profile')
+            ->assertOk()
+            ->assertSee('Profile menu')
+            ->assertSee('Option 1')
+            ->assertSee('Option 2')
+            ->assertSee('Option 3');
+    }
 }

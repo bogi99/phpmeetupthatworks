@@ -1,4 +1,4 @@
-<x-layouts.main title="Profile">
+<x-layouts.main title="Profile" secondary-menu="menus.profile">
     <section class="mx-auto max-w-2xl px-6 py-16">
         <div class="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
             <p class="text-sm font-semibold uppercase tracking-widest text-indigo-600">Account</p>

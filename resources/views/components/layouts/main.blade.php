@@ -1,4 +1,7 @@
-@props(['title' => config('app.name', 'Laravel')])
+@props([
+    'title' => config('app.name', 'Laravel'),
+    'secondaryMenu' => 'menus.welcome',
+])
 
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
@@ -45,16 +48,14 @@
                 @endauth
             </div>
         </nav>
+
+        <x-dynamic-component :component="$secondaryMenu" />
     </header>
 
     <main class="flex-1">
         {{ $slot }}
     </main>
 
-    <footer class="border-t border-slate-200 bg-white">
-        <div class="mx-auto max-w-7xl px-6 py-6 text-sm text-slate-500">
-            &copy; {{ date('Y') }} {{ config('app.name', 'PHP Meetup') }}
-        </div>
-    </footer>
+    <x-footer />
 </body>
 </html>
